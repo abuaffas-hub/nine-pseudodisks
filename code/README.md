@@ -19,7 +19,6 @@ For certification: CaDiCaL 3.0.1 and `lrat-check` (see below).
 | `build_tools.sh` | builds the pinned versions of CaDiCaL and lrat-check (Linux / WSL) |
 | `test_encoding.py` | the tests of Appendix A of the paper |
 | `ablate.py` | solve one cube with the full formula, without (C6), or without (C7) (Section 6.4 of the paper) |
-| `two_point.py` | the encoding with (C5) replaced by "not pierceable by two points" (n = 5 UNSAT, n = 6 SAT) |
 | `run.py`, `cube2.py`, `run_all.sh`, `check_coverage.py` | the incremental search (not needed for the proof) |
 
 `gen_cnf.py` caches the base formula in `base_pseudo.pkl`. The cache records the SHA-256 of every

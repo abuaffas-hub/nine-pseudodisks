@@ -1,4 +1,4 @@
-"""Tests of the implementation against real disk families (Appendix A of the paper).
+"""Tests of the implementation against real disk families (Section 7 of the paper).
 
 usage: python3 test_encoding.py
 
@@ -93,6 +93,19 @@ E = Enc(n, pierce=False)   # (C1), (C2), (C4)
 sb(E)                      # (C3) and (C8)
 add_vertex_helly(E)        # (C6)
 S = Solver(name='cadical195', bootstrap_with=E.cl)
+added = len(E.cl)          # number of clauses of E.cl already passed to the solver
+
+
+def sync():
+    """Pass the clauses created since the last call to the solver; return True if there were any."""
+    global added
+    new = E.cl[added:]
+    for cl in new:
+        S.add_clause(cl)
+    added = len(E.cl)
+    return bool(new)
+
+
 tested = skipped = 0
 while tested < 100:
     D = rand_family(n)
@@ -109,20 +122,17 @@ while tested < 100:
     assum = []
     for i in range(n):
         assum += E.pattern_lits(i, s[i])
-    for cl in E.cl[S.nof_clauses():]:
-        S.add_clause(cl)                       # definitions of cyc variables created on demand
+    # create every literal to be inspected before solving, so that all of them are defined
+    cont = {(a, b, d): contains_vertex(E, d, a, b)
+            for a, b in itertools.permutations(range(n), 2) for d in range(n) if d not in (a, b)}
+    sync()                                     # definitions of cyc variables created on demand
     assert S.solve(assumptions=assum), 'a real family violates the encoding'
+    assert not sync()                          # nothing was created after solving
     M = set(S.get_model())
     for t, v in E.H.items():
         assert (v in M) == geo_helly(D2, t), ('Helly variable', t)
-    for a, b in itertools.permutations(range(n), 2):
-        p = crossing(D2, a, b)
-        for d in range(n):
-            if d not in (a, b):
-                lit = contains_vertex(E, d, a, b)
-                for cl in E.cl[S.nof_clauses():]:
-                    S.add_clause(cl)
-                assert (lit in M) == inside(D2, d, p), ('containment literal', a, b, d)
+    for (a, b, d), lit in cont.items():
+        assert (lit in M) == inside(D2, d, crossing(D2, a, b)), ('containment literal', a, b, d)
     tested += 1
 print(f'part 2: 100 relabelled random families of 9 disks satisfy (C1)-(C4), (C6), (C8); '
       f'Helly variables and containment literals agree with geometry ({skipped} families with no '

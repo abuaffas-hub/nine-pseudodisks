@@ -70,18 +70,4 @@ def pierceable(idx):
 print('Helly triples:',len(H))
 print('3-pierceable:',pierceable(list(range(n))))
 print('all 9-subfamilies 3-pierceable:',all(pierceable([k for k in range(n) if k!=r]) for r in range(n)))
-
-# Two points (Proposition 'two' of the journal version): six-member subfamilies that two points
-# cannot pierce, and five-member subfamilies that two points can always pierce.
-def two_pierceable(idx):
-    idx = list(idx)
-    for mask in range(1 << (len(idx) - 1)):
-        A = [idx[i] for i in range(len(idx)) if mask >> i & 1]
-        B = [d for d in idx if d not in A]
-        if all(t in H for blk in (A, B) for t in itertools.combinations(sorted(blk), 3)):
-            return True
-    return False
-print('6-member subfamilies not pierceable by 2 points:',
-      sum(not two_pierceable(S) for S in itertools.combinations(range(n), 6)), 'of 210')
-print('5-member subfamilies not pierceable by 2 points:',
       sum(not two_pierceable(S) for S in itertools.combinations(range(n), 5)), 'of 252')

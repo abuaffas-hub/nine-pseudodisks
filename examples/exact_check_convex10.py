@@ -70,4 +70,3 @@ def pierceable(idx):
 print('Helly triples:',len(H))
 print('3-pierceable:',pierceable(list(range(n))))
 print('all 9-subfamilies 3-pierceable:',all(pierceable([k for k in range(n) if k!=r]) for r in range(n)))
-      sum(not two_pierceable(S) for S in itertools.combinations(range(n), 5)), 'of 252')

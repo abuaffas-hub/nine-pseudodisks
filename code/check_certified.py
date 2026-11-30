@@ -61,4 +61,5 @@ print(f'records: {len(rec)} = the 584 canonical cubes; hashes match the manifest
       f'({crlf} CRLF, {len(rec) - crlf} LF)')
 print(f'solving {sum(S) / 3600:.3f} h, checking {sum(C) / 3600:.3f} h, proofs {sum(P) / 1e9:.3f} GB, '
       f'largest proof {max(P) / 1e9:.3f} GB, longest check {max(C)} s, median check {statistics.median(C)} s')
-print('ALL 584 CANONICAL CUBES CERTIFIED')
+print('ALL 584 CANONICAL CUBES HAVE VALID CERTIFICATION RECORDS')
+print('(records and formula hashes checked; the LRAT proofs themselves are not replayed here)')

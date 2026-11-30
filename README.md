@@ -17,13 +17,17 @@ certified by an LRAT proof checked with `lrat-check`.
     be regenerated and checked; see `code/README.md`.
 - `logs/`: logs of the incremental search (305 cubes in `done_pseudo.txt`, 279 in `log_*.txt`).
   This search is not part of the proof; the proof rests on the certified standalone runs.
+  `logs/test_encoding_output.txt` is the output of the tests, and `logs/ablation/` contains the
+  ablation runs with their commands and environment.
 - `examples/`: vertex coordinates of the ten convex pseudo-disks that need four points, and
   `exact_check_convex10.py`, which verifies all stated properties in exact rational arithmetic.
   Run it from inside `examples/`.
 
-Quick check of the records against the supplied hashes (plain Python 3, a second):
+Quick check of the records against the supplied hashes (plain Python 3, a second). This checks the
+records and hashes; it does not replay the LRAT proofs (see `code/README.md` for re-certification):
 ```
 cd code
 python3 check_certified.py ../certificates/cnf_sha256.tsv ../certificates/certified_*.txt
 ```
-To recompute the hashes from the code instead, see `code/README.md` (needs `python-sat`).
+To recompute the hashes from the code instead, see `code/README.md` (needs `python-sat`; the tests
+also need `numpy`, and the statistics `scipy`).

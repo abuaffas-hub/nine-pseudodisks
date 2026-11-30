@@ -1,0 +1,9 @@
+cube 201 full: UNSAT 7.8s
+cube 201 noC6: UNSAT 8.0s
+cube 171 full: UNSAT 6.6s
+cube 201 noC7: UNSAT 7.2s
+cube 171 noC7: UNSAT 6.6s
+cube 171 noC6: UNSAT 10.5s
+cube 129 full: UNSAT 20.3s
+cube 129 noC6: UNSAT 22.7s
+cube 129 noC7: UNSAT 18.8s

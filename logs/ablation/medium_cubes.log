@@ -1,0 +1,9 @@
+cube 340 full: UNSAT 65.0s
+cube 340 noC6: UNSAT 90.6s
+cube 340 noC7: UNSAT 90.8s
+cube 333 full: UNSAT 105.8s
+cube 333 noC6: UNSAT 65.3s
+cube 333 noC7: UNSAT 110.9s
+cube 872 full: UNSAT 92.6s
+cube 872 noC6: UNSAT 120.8s
+cube 872 noC7: UNSAT 122.6s

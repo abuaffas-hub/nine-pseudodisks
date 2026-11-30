@@ -18,8 +18,7 @@ certified by an LRAT proof checked with `lrat-check`.
 - `logs/`: logs of the incremental search (305 cubes in `done_pseudo.txt`, 279 in `log_*.txt`).
   This search is not part of the proof; the proof rests on the certified standalone runs.
 - `examples/`: vertex coordinates of the ten convex pseudo-disks that need four points, and
-  `exact_check_convex10.py`, which verifies all stated properties in exact rational arithmetic,
-  including the 87 six-member subfamilies that two points cannot pierce.
+  `exact_check_convex10.py`, which verifies all stated properties in exact rational arithmetic.
   Run it from inside `examples/`.
 
 Quick check of the records against the supplied hashes (plain Python 3, a second):

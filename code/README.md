@@ -1,6 +1,10 @@
 # Code
 
-Requirements: Python 3 with `python-sat` (`pip install python-sat`; tested with 1.9.dev22).
+Requirements: Python 3 with `python-sat` (tested with 1.9.dev22). The tests also need `numpy`, and
+`hardness_stats.py` needs `scipy`:
+```
+pip install python-sat numpy scipy
+```
 For certification: CaDiCaL 3.0.1 and `lrat-check` (see below).
 
 ## Files
@@ -17,8 +21,9 @@ For certification: CaDiCaL 3.0.1 and `lrat-check` (see below).
 | `check_certified.py` | validates the certification records against the 584 canonical cubes and the hashes |
 | `certify.sh`, `certify.ps1` | certify all cubes (Linux / Windows); `cert_status.sh` shows progress |
 | `build_tools.sh` | builds the pinned versions of CaDiCaL and lrat-check (Linux / WSL) |
-| `test_encoding.py` | the tests of Appendix A of the paper |
-| `ablate.py` | solve one cube with the full formula, without (C6), or without (C7) (Section 6.4 of the paper) |
+| `test_encoding.py` | the tests against geometry (Section 7 of the paper) |
+| `ablate.py` | solve one cube with the full formula, without (C6), or without (C7) (Section 6.4; runs in `../logs/ablation/`) |
+| `hardness_stats.py` | the correlations and medians of Section 6.3 and the data of Figure 2, from the records |
 | `run.py`, `cube2.py`, `run_all.sh`, `check_coverage.py` | the incremental search (not needed for the proof) |
 
 `gen_cnf.py` caches the base formula in `base_pseudo.pkl`. The cache records the SHA-256 of every
@@ -27,11 +32,18 @@ ignores it.
 
 ## Checking the records
 
+Two different checks:
+- `hash_manifest.py` regenerates all 584 formulas from the code (in memory) and writes their full
+  SHA-256 hashes. This shows that the published code produces exactly the formulas that were
+  certified.
+- `check_certified.py` checks that the certification records cover exactly the 584 canonical cubes,
+  each with a `VERIFIED` result, and that each recorded hash matches the manifest. It does not replay
+  the LRAT proofs; to do that, re-certify cubes as described below.
 ```
 python3 hash_manifest.py manifest.tsv          # about 30 s; should equal ../certificates/cnf_sha256.tsv
 python3 check_certified.py manifest.tsv ../certificates/certified_*.txt
 ```
-The last line should read `ALL 584 CANONICAL CUBES CERTIFIED`.
+The output should end with `ALL 584 CANONICAL CUBES HAVE VALID CERTIFICATION RECORDS`.
 
 ## Re-certifying cubes
 
@@ -72,9 +84,12 @@ deleted the solver and checker output after success.
 ## Tests
 
 ```
-python3 test_encoding.py      # a few minutes
+python3 test_encoding.py      # about 6 minutes; fixed seed 2026
 ```
-See the docstring of `test_encoding.py` and Appendix A of the paper.
+See the docstring of `test_encoding.py` and Section 7 of the paper. The output of the run for the
+paper is in `../logs/test_encoding_output.txt`. Earlier versions of the script found the clauses
+not yet passed to the solver by the solver's clause count, which simplification can change; it now
+tracks them explicitly and defines every inspected literal before solving.
 
 ## Note on the incremental search
 

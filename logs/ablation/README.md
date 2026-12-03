@@ -6,8 +6,8 @@ using `code/ablate.py` (CaDiCaL 1.9.5 through PySAT, no proof output, time limit
 cd code
 python3 ablate.py CUBE {full|noC6|noC7} LIMIT
 ```
-Environment: a cloud virtual machine with 2 cores of an Intel Xeon processor at 2.10 GHz, 8 GB RAM,
-Linux, Python 3, python-sat 1.9.dev22; two runs in parallel (`xargs -P 2`). Times are therefore
+Environment: a machine different from the certification runs (2 cores of an Intel Xeon at 2.10 GHz, 8 GB RAM,
+Linux, Python 3, python-sat 1.9.dev22); two runs in parallel (`xargs -P 2`). Times are therefore
 comparable only with each other, not with the certification runs.
 
 - `easy_cubes.log`: first attempt, cubes 201, 171, 129 (limit 600 s). These cubes are solved in
